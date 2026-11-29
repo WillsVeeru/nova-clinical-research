@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261129-6">
 </head>
 <body id="top" class="home-page">
 <svg class="brand-filter-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
@@ -50,6 +50,16 @@
 <a class="btn header-cta" href="sponsors.html">Partner With NOVA</a>
 </div>
 </header>
+<nav class="section-rail is-home-hidden" aria-label="Homepage sections">
+  <a class="is-active" href="#top" data-section-label="Home" aria-label="Go to Home"><span></span></a>
+  <a href="#about" data-section-label="About NOVA" aria-label="Go to About NOVA"><span></span></a>
+  <a href="#research-expertise" data-section-label="Research Expertise" aria-label="Go to Research Expertise"><span></span></a>
+  <a href="#trials" data-section-label="Clinical Trials" aria-label="Go to Clinical Trials"><span></span></a>
+  <a href="#why" data-section-label="Why Choose NOVA" aria-label="Go to Why Choose NOVA"><span></span></a>
+  <a href="#patients" data-section-label="Patients &amp; Partners" aria-label="Go to Patients and Partners"><span></span></a>
+  <a href="#start-conversation" data-section-label="Start a Conversation" aria-label="Go to Start a Conversation"><span></span></a>
+  <a href="#contact" data-section-label="Contact" aria-label="Go to Contact"><span></span></a>
+</nav>
 <main>
 <section class="hero" aria-labelledby="hero-title">
 <img class="hero-person" src="assets/nova-hero-clinician.png" alt="" aria-hidden="true" fetchpriority="high">
@@ -245,7 +255,7 @@
 </div>
 </div>
 </section>
-<section class="expertise-services" aria-labelledby="expertise-services-title">
+<section class="expertise-services" id="research-expertise" aria-labelledby="expertise-services-title">
   <div class="wrap">
     <div class="expertise-services-shell">
       <div class="expertise-services-visual">
@@ -689,7 +699,7 @@
     <p class="contact-prompt">Prefer to talk? Call our office at <a href="tel:+14695053451">(469) 505-3451</a>.</p>
   </div>
 </section>
-<section class="closing-cta" aria-labelledby="closing-cta-title">
+<section class="closing-cta" id="start-conversation" aria-labelledby="closing-cta-title">
   <div class="wrap">
     <div class="closing-cta-panel">
       <div class="closing-cta-copy">
@@ -766,7 +776,7 @@
 </script>
 <script src="dna.js" defer>
 </script>
-<script src="interactions.js" defer>
+<script src="interactions.js?v=20261129-3" defer>
 </script>
 </body>
 </html>

@@ -88,6 +88,59 @@
     document.querySelectorAll('[data-reveal]').forEach(element => element.classList.add('is-visible'));
   }
 
+  const whyCards = document.querySelectorAll('.why-stack-card');
+  if (whyCards.length) {
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+      const progressObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-progress-active');
+          progressObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.35, rootMargin: '-8% 0px -8% 0px' });
+      whyCards.forEach(card => progressObserver.observe(card));
+    } else {
+      whyCards.forEach(card => card.classList.add('is-progress-active'));
+    }
+  }
+
+  const sectionRail = document.querySelector('.section-rail');
+  if (sectionRail) {
+    const railLinks = Array.from(sectionRail.querySelectorAll('a[href^="#"]'));
+    const railSections = railLinks.map(link => {
+      const target = document.querySelector(link.getAttribute('href'));
+      return target ? { link, target } : null;
+    }).filter(Boolean);
+    let railFrame = null;
+    const updateSectionRail = () => {
+      railFrame = null;
+      const marker = window.innerHeight * 0.42;
+      let current = railSections[0];
+      railSections.forEach(item => {
+        if (item.target.getBoundingClientRect().top <= marker) current = item;
+      });
+      railSections.forEach(item => {
+        const active = item === current;
+        item.link.classList.toggle('is-active', active);
+        if (active) item.link.setAttribute('aria-current', 'location');
+        else item.link.removeAttribute('aria-current');
+      });
+      sectionRail.classList.toggle('is-home-hidden', current?.target?.id === 'top');
+    };
+    const queueSectionRail = () => {
+      if (railFrame === null) railFrame = requestAnimationFrame(updateSectionRail);
+    };
+    railLinks.forEach(link => link.addEventListener('click', event => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    }));
+    window.addEventListener('scroll', queueSectionRail, { passive: true });
+    window.addEventListener('resize', queueSectionRail, { passive: true });
+    updateSectionRail();
+  }
+
   const feasibilityTimeline = document.querySelector('.feasibility-timeline');
   if (feasibilityTimeline) {
     const steps = Array.from(feasibilityTimeline.children);
@@ -173,7 +226,7 @@
 
   const layoutInvestigatorScroll = () => {
     if (!investigatorZone || !investigatorTrack) return;
-    if (window.innerWidth <= 700 || reducedMotion.matches) {
+    if (window.innerWidth <= 900 || reducedMotion.matches) {
       investigatorZone.style.removeProperty('--investigator-scroll-height');
       investigatorZone.style.removeProperty('--investigator-pin-top');
       investigatorTrack.style.removeProperty('--investigator-card-width');
@@ -201,7 +254,7 @@
   };
 
   const updateInvestigatorScroll = () => {
-    if (!investigatorZone || !investigatorTrack || window.innerWidth <= 700 || reducedMotion.matches) {
+    if (!investigatorZone || !investigatorTrack || window.innerWidth <= 900 || reducedMotion.matches) {
       investigatorScheduled = false;
       return;
     }
@@ -231,7 +284,7 @@
     let mobileScrollScheduled = false;
 
     const currentMobileCard = () => investigatorCards.reduce((closest, card, index) => {
-      const distance = Math.abs(card.offsetLeft - investigatorTrack.scrollLeft - 14);
+      const distance = Math.abs(card.offsetLeft - investigatorTrack.scrollLeft);
       return distance < closest.distance ? { index, distance } : closest;
     }, { index: 0, distance: Infinity }).index;
 
@@ -247,7 +300,7 @@
     const moveToMobileCard = direction => {
       const targetIndex = Math.min(Math.max(currentMobileCard() + direction, 0), investigatorCards.length - 1);
       investigatorTrack.scrollTo({
-        left: Math.max(0, investigatorCards[targetIndex].offsetLeft - 14),
+        left: Math.max(0, investigatorCards[targetIndex].offsetLeft),
         behavior: reducedMotion.matches ? 'auto' : 'smooth'
       });
     };
@@ -255,7 +308,7 @@
     previousButton?.addEventListener('click', () => moveToMobileCard(-1));
     nextButton?.addEventListener('click', () => moveToMobileCard(1));
     investigatorTrack.addEventListener('scroll', () => {
-      if (mobileScrollScheduled || window.innerWidth > 700) return;
+      if (mobileScrollScheduled || window.innerWidth > 900) return;
       mobileScrollScheduled = true;
       requestAnimationFrame(updateMobileControls);
     }, { passive: true });
