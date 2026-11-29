@@ -1598,7 +1598,7 @@ footer#contact{padding:var(--section-space) 0 36px}
 }
 
 @media(max-width:520px){
-.home-page .hero{min-height:840px}
+.home-page .hero{min-height:900px}
 .home-page .container.hero-content{padding:96px 20px 0}
 .home-page .hero h1{font-size:clamp(35px,10vw,42px)}
 .home-page .hero-person,.motion-ready .home-page .hero-person,.motion-ready.page-ready .home-page .hero-person{left:52%;height:500px}
@@ -1641,5 +1641,18 @@ footer#contact{padding:var(--section-space) 0 36px}
 .home-page .site-header .brand-logo{width:108px}
 .home-page .site-header .header-cta{min-height:38px;padding-inline:9px;font-size:9px}
 .home-page .site-header .mobile-toggle{width:38px;height:38px}
+}
+
+/* Mobile About: prioritize readable content and place the artwork last. */
+@media(max-width:760px){
+.about-layout .about-copy{grid-column:1;grid-row:1}
+.about-layout .about-content .about-mission{grid-column:1;grid-row:2;margin-top:48px}
+.about-layout .dna-art{grid-column:1;grid-row:3;margin-top:40px}
+}
+
+/* Mobile hero spacing: clear CTAs above the portrait and lift the metrics. */
+@media(max-width:520px){
+.home-page .hero-person,.motion-ready .home-page .hero-person,.motion-ready.page-ready .home-page .hero-person{transform:translate(-50%,28px)!important}
+.home-page .hero-stats-container{bottom:42px}
 }
 
