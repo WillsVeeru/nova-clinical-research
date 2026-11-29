@@ -1656,3 +1656,11 @@ footer#contact{padding:var(--section-space) 0 36px}
 .home-page .hero-stats-container{bottom:42px}
 }
 
+/* Mobile hero uses a clear document flow: content, metrics, then portrait. */
+@media(max-width:520px){
+.home-page .hero{display:flex;height:auto;min-height:0;flex-direction:column;overflow:hidden}
+.home-page .container.hero-content{order:1;flex:none;padding:96px 20px 0}
+.home-page .hero-stats-container{position:relative;inset:auto;order:2;width:calc(100% - 40px);max-width:none;margin:26px 20px 0;padding:0;transform:none}
+.home-page .hero-person,.motion-ready .home-page .hero-person,.motion-ready.page-ready .home-page .hero-person{position:relative;inset:auto;order:3;align-self:center;flex:none;width:auto;max-width:none;height:500px;margin:14px 0 0;opacity:1;transform:none!important}
+}
+
