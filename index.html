@@ -8,9 +8,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261129-10">
+<link rel="stylesheet" href="styles.css?v=20261130-50">
+<script>
+  try {
+    if (sessionStorage.getItem('nova-intro-viewed') === 'true') {
+      document.documentElement.classList.add('skip-logo-intro');
+    }
+  } catch (error) {}
+</script>
 </head>
-<body id="top" class="home-page">
+<body id="top" class="home-page logo-screen splash-active">
+<div class="logo-intro" role="status" aria-label="Opening NOVA Clinical Research">
+  <div class="logo-intro-glow" aria-hidden="true"></div>
+  <div class="intro-orbits" aria-hidden="true"><i></i><i></i></div>
+  <div class="logo-sequence logo-sequence-original">
+    <img class="logo-original-only" src="assets/nova-clinical-research-logo.png" alt="NOVA Clinical Research — Discover, Innovate, Transform Lives">
+    <span class="logo-gold-sweep"></span>
+  </div>
+  <span class="intro-progress" aria-hidden="true"><i></i></span>
+  <span class="sr-only">NOVA Clinical Research</span>
+</div>
+<noscript><style>.logo-intro{display:none!important}.splash-active{overflow:auto!important}</style></noscript>
 <svg class="brand-filter-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
 <defs>
 <filter id="nova-logo-light" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
@@ -97,6 +115,7 @@
   <div class="wrap about-layout">
     <div class="about-content">
       <div class="about-copy">
+        <span class="about-eyebrow">About NOVA</span>
         <h2 class="serif">A physician-managed research site built on science and compassion</h2>
         <p>Based in DeSoto, Texas, NOVA Clinical Research &ndash; U.S. partners with pharmaceutical sponsors and CROs to conduct carefully managed clinical studies. Our board-certified investigators, multilingual staff, and dedicated research facility serve the diverse communities of North Texas.</p>
         <p>
@@ -776,7 +795,7 @@
 </script>
 <script src="dna.js" defer>
 </script>
-<script src="interactions.js?v=20261129-3" defer>
+<script src="interactions.js?v=20261130-18" defer>
 </script>
 </body>
 </html>

@@ -1,21 +1,63 @@
 (() => {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const logoIntro = document.querySelector('.logo-intro');
+  if (logoIntro) {
+    const skipIntro = root.classList.contains('skip-logo-intro');
+    const animateCircularReveal = () => {
+      if (reducedMotion.matches) return;
+      const duration = 2000;
+      const maximumRadius = Math.hypot(window.innerWidth, window.innerHeight);
+      const startedAt = performance.now();
+      const draw = now => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        logoIntro.style.setProperty('--home-reveal', `${maximumRadius * eased}px`);
+        if (progress < 1) requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    };
+    if (skipIntro) {
+      logoIntro.remove();
+      document.body.classList.remove('logo-screen', 'splash-active');
+      requestAnimationFrame(() => root.classList.add('page-ready'));
+    } else {
+      try {
+        sessionStorage.setItem('nova-intro-viewed', 'true');
+      } catch (error) {}
+      window.setTimeout(() => {
+        root.classList.add('page-ready');
+        document.body.classList.add('is-leaving');
+        animateCircularReveal();
+        window.setTimeout(() => {
+          logoIntro.remove();
+          document.body.classList.remove('logo-screen', 'splash-active', 'is-leaving');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          requestAnimationFrame(() => root.classList.add('page-ready'));
+        }, reducedMotion.matches ? 80 : 2100);
+      }, reducedMotion.matches ? 250 : 5000);
+    }
+  }
   const revealGroups = [
     ['.about-copy', 'left'],
     ['.about-mission', 'left'],
     ['.dna-art', 'scale'],
     ['.expertise-services-copy', 'left'],
+    ['.expertise-services-metric', 'scale'],
     ['.expertise-service-card', 'up'],
     ['#trials .section-head', 'up'],
     ['#trials .study', 'up'],
+    ['.studies-actions', 'up'],
     ['.why-stack-intro', 'up'],
     ['.path', 'up'],
+    ['.contact-prompt', 'up'],
     ['.closing-cta-panel', 'scale'],
     ['.about-two-column > div', 'up'],
     ['.about-purpose-grid article', 'up'],
     ['.about-values-intro', 'scale'],
     ['.about-values-grid > article', 'up'],
+    ['.about-values-strategy-head > *', 'up'],
+    ['.about-values-strategy-card', 'up'],
     ['.about-ethics-media', 'left'],
     ['.about-ethics-content', 'right'],
     ['.about-ethics-list li', 'up'],
@@ -73,7 +115,7 @@
   });
 
   root.classList.add('motion-ready');
-  requestAnimationFrame(() => root.classList.add('page-ready'));
+  if (!logoIntro) requestAnimationFrame(() => root.classList.add('page-ready'));
 
   if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(entries => {
@@ -86,6 +128,59 @@
     document.querySelectorAll('[data-reveal]').forEach(element => revealObserver.observe(element));
   } else {
     document.querySelectorAll('[data-reveal]').forEach(element => element.classList.add('is-visible'));
+  }
+
+  const valuesBoard = document.querySelector('.about-values-strategy-board');
+  if (valuesBoard) {
+    const valuesSection = valuesBoard.closest('.about-values-strategy');
+    const valuesStage = valuesSection?.querySelector('.wrap');
+    const valueCards = Array.from(valuesBoard.querySelectorAll('.about-values-strategy-card'));
+    const valueMedallions = Array.from(valuesBoard.querySelectorAll('.strategy-medallion'));
+    const desktopValues = window.matchMedia('(min-width: 901px)');
+    let valuesFrame = null;
+    let highestRevealedValue = 0;
+    const stickyTop = window.innerHeight <= 850 ? 54 : 72;
+    const valuesStickyStart = (valuesStage || valuesBoard).getBoundingClientRect().top + window.scrollY - stickyTop;
+    const updateActiveValue = () => {
+      valuesFrame = null;
+      const stageDistance = Math.max(140, window.innerHeight * 0.28);
+      let activeIndex = 0;
+      if (desktopValues.matches && valuesSection) {
+        activeIndex = Math.floor((window.scrollY - valuesStickyStart) / stageDistance);
+      } else {
+        const readingLine = window.innerHeight * 0.45;
+        valueCards.forEach((card, index) => {
+          if (card.getBoundingClientRect().top <= readingLine) activeIndex = index;
+        });
+      }
+      activeIndex = Math.min(valueCards.length - 1, Math.max(0, activeIndex));
+      highestRevealedValue = Math.max(highestRevealedValue, activeIndex);
+
+      const spreadStage = highestRevealedValue / Math.max(valueMedallions.length - 1, 1);
+      valuesBoard.style.setProperty('--medallion-scale', (0.82 + spreadStage * 0.18).toFixed(3));
+      const rowHeight = valuesBoard.clientHeight / Math.max(valueMedallions.length, 1);
+      valueMedallions.forEach((medallion, index) => {
+        const stackedRow = Math.min(index, highestRevealedValue);
+        medallion.style.setProperty('--collapse-y', `${-(index - stackedRow) * rowHeight}px`);
+      });
+
+      valueCards.forEach((card, index) => {
+        card.classList.toggle('is-active', index === activeIndex);
+        card.classList.toggle('is-past', index < activeIndex);
+        card.classList.toggle('is-revealed', index <= highestRevealedValue);
+      });
+      valueMedallions.forEach((medallion, index) => {
+        medallion.classList.toggle('is-active', index === activeIndex);
+        medallion.classList.toggle('is-past', index < activeIndex);
+        medallion.classList.toggle('is-revealed', index <= highestRevealedValue);
+      });
+    };
+    const queueActiveValue = () => {
+      if (valuesFrame === null) valuesFrame = requestAnimationFrame(updateActiveValue);
+    };
+    window.addEventListener('scroll', queueActiveValue, { passive: true });
+    window.addEventListener('resize', queueActiveValue, { passive: true });
+    updateActiveValue();
   }
 
   const whyCards = document.querySelectorAll('.why-stack-card');
@@ -102,6 +197,29 @@
     } else {
       whyCards.forEach(card => card.classList.add('is-progress-active'));
     }
+
+    const whyCardList = Array.from(whyCards);
+    let whyFrame = null;
+    const updateWhySteps = () => {
+      whyFrame = null;
+      const readingLine = Math.min(window.innerHeight * 0.54, 560);
+      let activeIndex = 0;
+      whyCardList.forEach((card, index) => {
+        if (card.getBoundingClientRect().top <= readingLine) activeIndex = index;
+      });
+      whyCardList.forEach((card, index) => {
+        card.classList.toggle('is-current', index === activeIndex);
+        card.classList.toggle('is-past', index < activeIndex);
+        if (index === activeIndex) card.setAttribute('aria-current', 'step');
+        else card.removeAttribute('aria-current');
+      });
+    };
+    const queueWhySteps = () => {
+      if (whyFrame === null) whyFrame = requestAnimationFrame(updateWhySteps);
+    };
+    window.addEventListener('scroll', queueWhySteps, { passive: true });
+    window.addEventListener('resize', queueWhySteps, { passive: true });
+    updateWhySteps();
   }
 
   const sectionRail = document.querySelector('.section-rail');
@@ -125,6 +243,9 @@
         if (active) item.link.setAttribute('aria-current', 'location');
         else item.link.removeAttribute('aria-current');
       });
+      const activeIndex = Math.max(0, railSections.indexOf(current));
+      const progress = railSections.length > 1 ? activeIndex / (railSections.length - 1) : 0;
+      sectionRail.style.setProperty('--rail-progress', progress.toFixed(4));
       sectionRail.classList.toggle('is-home-hidden', current?.target?.id === 'top');
     };
     const queueSectionRail = () => {
