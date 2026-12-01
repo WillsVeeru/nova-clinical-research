@@ -1175,7 +1175,7 @@ footer#contact{padding:var(--section-space) 0 36px}
 .patient-faq{background:var(--white)}
 .patient-faq>.wrap{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:72px;align-items:start;padding-inline:28px;border:0;border-radius:0;background:transparent;box-shadow:none}
 .patient-faq .patient-section-head{position:sticky;top:124px;margin:0}
-.patient-faq .patient-section-head .leadership-kicker{display:inline-flex;width:max-content;padding:0;border-radius:0;background:transparent;font-size:10px}
+.patient-faq .patient-section-head .leadership-kicker{display:inline-flex;width:max-content;padding:0;border-radius:0;background:transparent;font-size:13px}
 .patient-faq .patient-section-head h2{max-width:420px;font-size:clamp(42px,4.2vw,62px)}
 .patient-faq-list{grid-template-columns:1fr;gap:12px}
 .patient-faq-list details{border:1px solid rgba(184,154,96,.24);border-radius:18px;background:#f5f2ea;box-shadow:0 5px 16px rgba(16,43,78,.035);transition:box-shadow .3s ease,border-color .3s ease,background-color .3s ease,transform .3s ease}
@@ -1968,4 +1968,48 @@ body.splash-active{overflow:hidden}
 .back-to-top:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(max-width:600px){.back-to-top{right:16px;bottom:16px;width:46px;height:46px}.back-to-top svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}.back-to-top:hover{transform:none}}
+
+/* Accessibility: keep compact labels and metadata at a 12px readable minimum. */
+:where(
+  .expertise-block li,
+  .investigator-card li,
+  .trials-legend,
+  .trial-card-top,
+  .trial-eligibility h4,
+  .trial-card dl div,
+  .participation-steps span,
+  .patient-topics b,
+  .patient-faq-list summary span,
+  .patient-faq .patient-section-head .leadership-kicker,
+  .feasibility-timeline .leadership-kicker,
+  .feasibility-steps li > span,
+  .contact-type-icon,
+  .contact-office dt,
+  .strategy-card-label,
+  .about-values-strategy-board .strategy-card-number
+){font-size:12px}
+
+@media(max-width:760px){
+  :where(
+    .home-page .hero-kicker,
+    .home-page .hero-stat dt,
+    .about-page-stats dt,
+    .about-who .about-page-stats dt,
+    .connect .path .label,
+    .investigator-content > .leadership-kicker,
+    .site-header .header-cta,
+    .home-page .site-header .header-cta,
+    .contact-page .site-header .header-cta
+  ){font-size:12px!important}
+
+  .leadership-page .director-card .expertise-block li,
+  .leadership-page .investigator-card li,
+  .leadership-page .investigator-content > .leadership-kicker{
+    font-size:12px!important;
+  }
+
+  .patients-page .patient-faq .patient-section-head .leadership-kicker{
+    font-size:13px!important;
+  }
+}
 
