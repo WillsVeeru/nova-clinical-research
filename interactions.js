@@ -58,7 +58,6 @@
     ['.about-values-grid > article', 'up'],
     ['.about-values-strategy-head > *', 'up'],
     ['.about-values-strategy-card', 'up'],
-    ['.about-ethics-media', 'left'],
     ['.about-ethics-content', 'right'],
     ['.about-ethics-list li', 'up'],
     ['.about-leadership-grid > div', 'up'],
@@ -66,6 +65,7 @@
     ['.leadership-section-head', 'up'],
     ['.leader-photo', 'left'],
     ['.director-copy', 'right'],
+    ['.director-card', 'scale'],
     ['.investigator-card', 'up'],
     ['.leadership-partner-panel', 'scale'],
     ['.trials-hero-panel', 'scale'],
@@ -89,7 +89,6 @@
     ['.sponsors-section-head', 'up'],
     ['.sponsors-why-copy', 'right'],
     ['.therapeutic-grid article', 'up'],
-    ['.therapeutic-alt-visual', 'left'],
     ['.therapeutic-alt-item', 'right'],
     ['.capability-grid article', 'up'],
     ['.recruitment-copy', 'left'],
@@ -495,6 +494,22 @@
     });
   }
 
+  const ethicsMedia = document.querySelector('.about-ethics-media');
+  if (ethicsMedia) {
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      ethicsMedia.classList.add('is-image-revealed');
+    } else {
+      const ethicsImageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+          entry.target.classList.add('is-image-revealed');
+          ethicsImageObserver.unobserve(entry.target);
+        });
+      }, { threshold: [0.25] });
+      ethicsImageObserver.observe(ethicsMedia);
+    }
+  }
+
   const therapeuticTabs = Array.from(document.querySelectorAll('[data-therapeutic-tab]'));
   const therapeuticVisual = document.querySelector('.therapeutic-alt-visual');
   const therapeuticScroll = document.querySelector('.therapeutic-alt-scroll');
@@ -503,6 +518,21 @@
   const therapeuticTitle = document.querySelector('[data-therapeutic-title]');
   let therapeuticFrame;
   let activeTherapeuticIndex = 0;
+
+  if (therapeuticVisual) {
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      therapeuticVisual.classList.add('is-image-revealed');
+    } else {
+      const therapeuticImageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+          entry.target.classList.add('is-image-revealed');
+          therapeuticImageObserver.unobserve(entry.target);
+        });
+      }, { threshold: [0.25] });
+      therapeuticImageObserver.observe(therapeuticVisual);
+    }
+  }
 
   if (therapeuticTabs.length && therapeuticVisual && therapeuticScroll && therapeuticLayout && therapeuticNumber && therapeuticTitle) {
     const selectTherapeuticArea = index => {
@@ -542,19 +572,7 @@
     };
 
     therapeuticTabs.forEach((tab, index) => tab.addEventListener('click', () => {
-      if (window.innerWidth <= 1050 || reducedMotion.matches) {
-        selectTherapeuticArea(index);
-        return;
-      }
-      const { start, range } = therapeuticMetrics();
-      window.scrollTo({
-        top: start + (index / (therapeuticTabs.length - 1)) * range,
-        behavior: 'smooth'
-      });
+      selectTherapeuticArea(index);
     }));
-
-    window.addEventListener('scroll', queueTherapeuticScroll, { passive: true });
-    window.addEventListener('resize', queueTherapeuticScroll);
-    updateTherapeuticScroll();
   }
 })();

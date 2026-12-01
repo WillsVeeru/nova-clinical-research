@@ -3,6 +3,19 @@ const toggle = document.querySelector('.mobile-toggle');
 const nav = document.querySelector('.nav');
 let keyboardNavigation = false;
 
+const backToTop = document.createElement('button');
+backToTop.className = 'back-to-top';
+backToTop.type = 'button';
+backToTop.setAttribute('aria-label', 'Back to top');
+backToTop.setAttribute('title', 'Back to top');
+backToTop.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>';
+document.body.appendChild(backToTop);
+
+backToTop.addEventListener('click', () => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+});
+
 document.addEventListener('pointerdown', event => {
   keyboardNavigation = false;
   header.classList.remove('is-keyboard-active');
@@ -43,6 +56,7 @@ function updateHeader() {
   const y = Math.max(0, window.scrollY);
   const delta = y - previousY;
   header.classList.toggle('is-scrolled', y > 24);
+  backToTop.classList.toggle('is-visible', y > Math.max(500, window.innerHeight * 0.75));
   const nextDirection = Math.sign(delta);
   if (nextDirection && nextDirection !== direction) distance = 0;
   if (nextDirection) direction = nextDirection;
