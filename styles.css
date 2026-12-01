@@ -1295,6 +1295,14 @@ footer#contact{padding:var(--section-space) 0 36px}
 }
 .therapeutic-alt-list{border-left:0}
 .therapeutic-alt-progress{background:rgba(56,127,135,.18)}
+/* Contain decorative overflow without creating a horizontal page scroller. */
+.sponsors-page{overflow-x:clip}
+@media(max-width:1050px){
+  .sponsors-page .therapeutic-alt-progress{display:none}
+  .sponsors-page .therapeutic-alt-layout,
+  .sponsors-page .therapeutic-alt-layout.is-expanded{width:100%;max-width:100%;min-width:0}
+  .sponsors-page .sponsors-therapeutic-alt>.wrap{width:100%;min-width:0}
+}
 .therapeutic-alt-item{color:rgba(16,43,78,.65);border-bottom-color:rgba(16,43,78,.16)}
 .therapeutic-alt-item:hover{background:transparent;color:var(--navy)}
 .therapeutic-alt-item p{color:rgba(16,43,78,.76)}
@@ -1968,6 +1976,11 @@ body.splash-active{overflow:hidden}
 .back-to-top:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(max-width:600px){.back-to-top{right:16px;bottom:16px;width:46px;height:46px}.back-to-top svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}.back-to-top:hover{transform:none}}
+
+/* Keep mobile page content within the viewport, including animated decoration. */
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:clip}
+}
 
 /* Accessibility: keep compact labels and metadata at a 12px readable minimum. */
 :where(
